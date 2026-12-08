@@ -11,10 +11,43 @@ import { env } from "./env.ts"
 
 export const ADMIN_ROLE = "admin"
 
-// Cùng key với oauth-popup plugin: flow Google tự ghi token vào đây, flow
-// email/password ghi từ header `set-auth-token`. Một nguồn duy nhất cho axios.
+// Cùng key với oauth-popup plugin. Flow email/password ghi token từ header
+// `set-auth-token`, flow Google ghi qua `persistPopupToken()`. Một nguồn duy
+// nhất cho axios.
 export function getSessionToken(): string | null {
   return getStoredPopupToken()
+}
+
+const OAUTH_POPUP_MESSAGE_TYPE = "better-auth:oauth-popup"
+
+// oauthPopupClient chỉ lưu token khi app bị nhúng trong iframe cross-origin; ở
+// tab thường nó còn XOÁ key trên sau khi popup xong và trông vào cookie. Dashboard
+// chạy bằng Bearer nên tự bắt token từ message của trang completion (origin API)
+// rồi persist sau khi signIn.popup trả về — persist sớm hơn sẽ bị plugin xoá.
+let pendingPopupToken: string | null = null
+
+if (typeof window !== "undefined") {
+  const apiOrigin = new URL(env.apiBaseUrl, window.location.origin).origin
+  window.addEventListener("message", (event: MessageEvent) => {
+    if (event.origin !== apiOrigin) return
+    const data = event.data as { type?: unknown; token?: unknown } | null
+    if (data?.type !== OAUTH_POPUP_MESSAGE_TYPE) return
+    if (typeof data.token === "string" && data.token) {
+      pendingPopupToken = data.token
+    }
+  })
+}
+
+export function persistPopupToken(): boolean {
+  const token = pendingPopupToken
+  pendingPopupToken = null
+  if (!token) return false
+  setSessionToken(token)
+  return true
+}
+
+export function discardPopupToken() {
+  pendingPopupToken = null
 }
 
 function setSessionToken(token: string) {
@@ -40,7 +73,9 @@ export const authClient = createAuthClient({
     credentials: "include",
     auth: {
       type: "Bearer",
-      token: () => getSessionToken() ?? undefined,
+      // pendingPopupToken: cho request get-session nội bộ của signIn.popup chạy
+      // được cả khi cookie cross-site bị chặn.
+      token: () => getSessionToken() ?? pendingPopupToken ?? undefined,
     },
     onSuccess: (ctx) => {
       const token = ctx.response.headers.get("set-auth-token")

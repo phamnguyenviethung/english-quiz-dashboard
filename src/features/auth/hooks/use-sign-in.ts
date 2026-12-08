@@ -3,7 +3,9 @@ import { useState } from "react"
 import {
   authClient,
   clearSessionToken,
+  discardPopupToken,
   isAdminSession,
+  persistPopupToken,
 } from "@/configs/authClient.ts"
 
 const NOT_ADMIN_MESSAGE =
@@ -60,11 +62,14 @@ export function useSignIn({ onSuccess }: UseSignInOptions) {
         provider: "google",
       })
       if (popupError) {
+        discardPopupToken()
         setError(popupError.message || GENERIC_MESSAGE)
         return
       }
+      persistPopupToken()
       if (await assertAdmin()) onSuccess()
     } catch {
+      discardPopupToken()
       setError(GENERIC_MESSAGE)
     } finally {
       setPendingMethod(null)
