@@ -35,7 +35,7 @@ export function NavMain({ groups }: { groups: NavGroup[] }) {
             )}
           >
             {hasLabel ? (
-              <SidebarGroupLabel className="h-6 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/75 select-none group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="h-6 px-2.5 text-[11px] font-semibold tracking-wider text-muted-foreground/75 uppercase select-none group-data-[collapsible=icon]:hidden">
                 {group.label}
               </SidebarGroupLabel>
             ) : null}
@@ -53,7 +53,7 @@ export function NavMain({ groups }: { groups: NavGroup[] }) {
                         className={cn(
                           "h-9 rounded-xl px-2.5 text-sm font-medium transition-all duration-150",
                           isActive
-                            ? "bg-primary/10 text-primary font-semibold hover:bg-primary/15 hover:text-primary dark:bg-primary/20 dark:text-primary-foreground dark:hover:bg-primary/25"
+                            ? "data-active:bg-primary/10 data-active:font-semibold data-active:text-primary data-active:hover:bg-primary/15 data-active:hover:text-primary dark:data-active:bg-primary/20 dark:data-active:text-primary-foreground dark:data-active:hover:bg-primary/25"
                             : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
                         )}
                         render={
