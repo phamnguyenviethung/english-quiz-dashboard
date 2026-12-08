@@ -3,7 +3,7 @@ import type { Icon } from "@tabler/icons-react"
 export type StatusTone = "success" | "warning" | "danger" | "info" | "neutral"
 
 /**
- * Tint nhạt (~12-15%) để badge mang nghĩa mà không lấn brand hồng của dashboard.
+ * Tint nhạt (~12-15%) để badge mang nghĩa mà không lấn brand đỏ của dashboard.
  * Cùng công thức với ENG_LEVEL_BADGE_CLASS ở features/quiz/constants.ts.
  */
 export const STATUS_TONE_CLASS: Record<StatusTone, string> = {
