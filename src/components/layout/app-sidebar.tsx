@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router"
-import { IconSchool } from "@tabler/icons-react"
 
 import { NAV_GROUPS } from "@/configs/navigation.ts"
 import {
@@ -25,12 +24,15 @@ export function AppSidebar() {
               className="h-11 rounded-xl transition-colors hover:bg-sidebar-accent/50"
               render={
                 <Link to="/">
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs shadow-primary/25 ring-1 ring-primary/20">
-                    <IconSchool className="size-4.5" stroke={1.75} />
-                  </div>
+                  <img
+                    src="/icon-192.png"
+                    alt=""
+                    className="size-8 shrink-0 object-contain"
+                    draggable={false}
+                  />
                   <div className="grid flex-1 text-left leading-tight">
                     <span className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
-                      English Quiz
+                      Ennie
                     </span>
                     <span className="truncate text-[11px] font-medium text-muted-foreground/80">
                       Bảng quản trị

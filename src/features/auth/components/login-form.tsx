@@ -40,9 +40,15 @@ export function LoginForm({ onSuccess, initialError }: LoginFormProps) {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
+        <img
+          src="/icon-192.png"
+          alt="Ennie"
+          className="mb-2 size-12 object-contain"
+          draggable={false}
+        />
         <CardTitle>Đăng nhập</CardTitle>
         <CardDescription>
-          Bảng quản trị English Quiz — chỉ dành cho tài khoản admin.
+          Bảng quản trị Ennie — chỉ dành cho tài khoản admin.
         </CardDescription>
       </CardHeader>
 
