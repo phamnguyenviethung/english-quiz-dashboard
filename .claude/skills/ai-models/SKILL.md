@@ -17,8 +17,10 @@ API rules: english-quiz-api skill `ai-model-provider` (contexts `schedule` / `ma
 | Mutations | `hooks/use-create-ai-model.ts`, `use-update-ai-model.ts`, `use-sync-model-pricing.ts`; `components/ai-model-deactivate-dialog.tsx`                                                            |
 | Catalog   | `components/model-catalog-dialog.tsx`, `hooks/use-model-catalog.ts`                                                                                                                           |
 | Usage     | `hooks/use-pool-model-usage.ts` (`/english/pool/models`)                                                                                                                                      |
+| Logo      | `components/provider-logo.tsx`, `utils/provider-logo.ts` (LobeHub static SVG via unpkg, pinned version)                                                                                      |
 
 ## Recipes
 
 - **New provider preference field** → API first, regenerate, then `utils/provider-preferences.ts` (both directions) + `provider-preferences-fields.tsx` + validation.
+- **Provider logo** → the API has no logo field; the provider is the `modelId` prefix before `/`. To add or fix a logo, map the OpenRouter slug to a LobeHub file in `PROVIDER_LOGOS` (`utils/provider-logo.ts`): `color()` when `<name>-color.svg` exists, else `mono()` (rendered with `dark:invert`). Unmapped slugs try `<slug>.svg`; a 404 falls back to the first letter.
 - Model list is also consumed by refill model pickers — invalidate `getGetAdminModelsQueryKey()` after create/update/sync.
