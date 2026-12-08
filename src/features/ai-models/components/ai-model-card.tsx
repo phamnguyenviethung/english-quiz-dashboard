@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 import type { AiModel } from "../types.ts"
 import { countProviderOptions } from "../utils/provider-preferences.ts"
 import { AiModelRowActions } from "./ai-model-row-actions.tsx"
+import { ProviderLogo } from "./provider-logo.tsx"
 
 interface AiModelCardProps {
   model: AiModel
@@ -67,41 +68,44 @@ export function AiModelCard({
     >
       {/* Top row: Model key + Provider & Actions */}
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "truncate text-base font-semibold tracking-tight",
-                !model.isActive && "text-muted-foreground"
-              )}
-            >
-              {model.key}
-            </span>
-            {provider ? (
-              <span className="shrink-0 rounded-md bg-muted/70 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                {provider}
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <ProviderLogo provider={provider} muted={!model.isActive} />
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-center gap-2">
+              <span
+                className={cn(
+                  "truncate text-base font-semibold tracking-tight",
+                  !model.isActive && "text-muted-foreground"
+                )}
+              >
+                {model.key}
               </span>
-            ) : null}
-          </div>
+              {provider ? (
+                <span className="shrink-0 rounded-md bg-muted/70 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  {provider}
+                </span>
+              ) : null}
+            </div>
 
-          {/* Model ID with one-tap copy button */}
-          <button
-            type="button"
-            onClick={handleCopyId}
-            className="group flex max-w-full items-center gap-1.5 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
-            title="Bấm để sao chép Model ID"
-          >
-            <span className="truncate font-mono">
-              {provider ? `${provider}/` : ""}
-              {name}
-              {suffix ? `:${suffix}` : ""}
-            </span>
-            {copied ? (
-              <IconCheck className="size-3 shrink-0 text-emerald-500" />
-            ) : (
-              <IconCopy className="size-3 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" />
-            )}
-          </button>
+            {/* Model ID with one-tap copy button */}
+            <button
+              type="button"
+              onClick={handleCopyId}
+              className="group flex max-w-full items-center gap-1.5 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
+              title="Bấm để sao chép Model ID"
+            >
+              <span className="truncate font-mono">
+                {provider ? `${provider}/` : ""}
+                {name}
+                {suffix ? `:${suffix}` : ""}
+              </span>
+              {copied ? (
+                <IconCheck className="size-3 shrink-0 text-emerald-500" />
+              ) : (
+                <IconCopy className="size-3 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Status indicator & Actions Menu */}

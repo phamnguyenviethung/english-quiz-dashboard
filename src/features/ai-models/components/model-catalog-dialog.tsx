@@ -33,11 +33,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { formatModelName } from "@/features/quiz/constants.ts"
 import { formatNumber, formatUsdPerMillion } from "@/lib/format.ts"
 import { cn } from "@/lib/utils"
 
 import type { AiModel } from "../types.ts"
 import { useModelCatalog } from "../hooks/use-model-catalog.ts"
+import { ProviderLogo } from "./provider-logo.tsx"
 
 const COLUMN_COUNT = 4
 const MAX_VISIBLE = 50
@@ -162,10 +164,22 @@ export function ModelCatalogDialog({
                       return (
                         <TableRow key={catalogModel.id}>
                           <TableCell>
-                            <p className="font-medium">{catalogModel.name}</p>
-                            <p className="font-mono text-xs text-muted-foreground">
-                              {catalogModel.id}
-                            </p>
+                            <div className="flex items-center gap-2.5">
+                              <ProviderLogo
+                                provider={
+                                  formatModelName(catalogModel.id).provider
+                                }
+                                size="sm"
+                              />
+                              <div className="min-w-0">
+                                <p className="font-medium">
+                                  {catalogModel.name}
+                                </p>
+                                <p className="font-mono text-xs text-muted-foreground">
+                                  {catalogModel.id}
+                                </p>
+                              </div>
+                            </div>
                             {/* Context và giá gộp vào đây khi hai cột kia bị ẩn. */}
                             <p className="mt-1 text-xs text-muted-foreground tabular-nums md:hidden">
                               {formatNumber(catalogModel.contextLength)} ctx

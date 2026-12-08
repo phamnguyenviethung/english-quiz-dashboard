@@ -66,6 +66,7 @@ import type {
 } from "./ai-models-filter-bar.tsx"
 import { AiModelRowActions } from "./ai-model-row-actions.tsx"
 import { ModelCatalogDialog } from "./model-catalog-dialog.tsx"
+import { ProviderLogo } from "./provider-logo.tsx"
 
 const COLUMN_COUNT = 6
 
@@ -89,40 +90,43 @@ function DesktopModelCell({ model }: { model: AiModel }) {
   }
 
   return (
-    <div className="flex flex-col gap-0.5">
-      <div className="flex items-center gap-2">
-        <span
-          className={cn(
-            "text-sm font-semibold tracking-tight text-foreground",
-            !model.isActive && "text-muted-foreground"
-          )}
-        >
-          {model.key}
-        </span>
-        {provider ? (
-          <span className="rounded-md bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {provider}
+    <div className="flex items-center gap-3">
+      <ProviderLogo provider={provider} muted={!model.isActive} />
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex items-center gap-2">
+          <span
+            className={cn(
+              "text-sm font-semibold tracking-tight text-foreground",
+              !model.isActive && "text-muted-foreground"
+            )}
+          >
+            {model.key}
           </span>
-        ) : null}
-      </div>
+          {provider ? (
+            <span className="rounded-md bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              {provider}
+            </span>
+          ) : null}
+        </div>
 
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="group flex max-w-sm items-center gap-1.5 text-left font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-        title="Sao chép Model ID"
-      >
-        <span className="truncate">
-          {provider ? `${provider}/` : ""}
-          {name}
-          {suffix ? `:${suffix}` : ""}
-        </span>
-        {copied ? (
-          <IconCheck className="size-3 shrink-0 text-emerald-500" />
-        ) : (
-          <IconCopy className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-        )}
-      </button>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="group flex max-w-sm items-center gap-1.5 text-left font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+          title="Sao chép Model ID"
+        >
+          <span className="truncate">
+            {provider ? `${provider}/` : ""}
+            {name}
+            {suffix ? `:${suffix}` : ""}
+          </span>
+          {copied ? (
+            <IconCheck className="size-3 shrink-0 text-emerald-500" />
+          ) : (
+            <IconCopy className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+          )}
+        </button>
+      </div>
     </div>
   )
 }
