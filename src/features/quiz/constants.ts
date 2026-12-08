@@ -71,7 +71,7 @@ export function formatOptionCountLabel(count: number): string {
 }
 
 // Màu mang nghĩa thang độ khó (A1 dễ nhất → B2 khó nhất), không phải trang trí.
-// Giá trị opacity thấp (~12-15%) để badge không lấn át brand hồng của dashboard.
+// Giá trị opacity thấp (~12-15%) để badge không lấn át brand đỏ của dashboard.
 export const ENG_LEVEL_BADGE_CLASS: Record<EngLevel, string> = {
   A1: "bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300",
   A2: "bg-sky-500/12 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
